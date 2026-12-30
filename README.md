@@ -27,6 +27,12 @@ Flex-column sidebar keeps language, database, schema, and table links aligned wi
 
 ![Filter and action controls](./docs/screenshots/filter-bar.png)
 
+### 4. Table Preview
+
+Expanded search criteria, syntax-highlighted SQL query bar, and horizontally scrollable data grid with sticky headers and compact row action checkboxes.
+
+![Table preview with search filter and results](./docs/screenshots/table-preview.png)
+
 ## Usage
 
 ### Docker / Docker Compose
