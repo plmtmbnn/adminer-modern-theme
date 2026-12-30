@@ -7,23 +7,12 @@ class AdminerSearchableSelect extends Adminer\Plugin {
 	function head($dark = null) {
 		?>
 <style <?php echo Adminer\nonce(); ?>>
-.fs-sel-wrap {
-	position: relative;
-	display: inline-block;
-	max-width: 100%;
-	vertical-align: middle;
-}
-#menu .fs-sel-wrap,
-.tables-filter .fs-sel-wrap {
-	display: block;
-	width: 100%;
-}
 .fs-sel-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 8px;
-	width: 100%;
+	width: auto;
 	min-width: 90px;
 	max-width: 100%;
 	background: var(--bg);
@@ -37,6 +26,12 @@ class AdminerSearchableSelect extends Adminer\Plugin {
 	text-align: left;
 	cursor: pointer;
 	box-sizing: border-box;
+	vertical-align: middle;
+}
+#menu .fs-sel-btn,
+.tables-filter .fs-sel-btn {
+	display: flex;
+	width: 100%;
 }
 #lang .fs-sel-btn {
 	font-size: 12px;
@@ -148,18 +143,10 @@ class AdminerSearchableSelect extends Adminer\Plugin {
 		if (sel.classList.contains('hidden') || sel.hidden) return;
 		enhanced.add(sel);
 
-		// Unwrap stale cloned .fs-sel-wrap created by Adminer cloneNode(true) (e.g. Search / Alter table)
-		if (sel.parentNode && sel.parentNode.classList && sel.parentNode.classList.contains('fs-sel-wrap')) {
-			const oldWrap = sel.parentNode;
-			oldWrap.parentNode.insertBefore(sel, oldWrap);
-			oldWrap.remove();
-			sel.style.display = '';
+		// Remove any dead cloned .fs-sel-btn sibling from Adminer's cloneNode(true) without changing sel.parentNode
+		if (sel.nextElementSibling && sel.nextElementSibling.classList.contains('fs-sel-btn')) {
+			sel.nextElementSibling.remove();
 		}
-
-		const wrap = document.createElement('span');
-		wrap.className = 'fs-sel-wrap';
-		sel.parentNode.insertBefore(wrap, sel);
-		wrap.appendChild(sel);
 		sel.style.display = 'none';
 
 		const btn = document.createElement('button');
@@ -174,7 +161,7 @@ class AdminerSearchableSelect extends Adminer\Plugin {
 		caret.className = 'fs-sel-caret';
 		btn.appendChild(label);
 		btn.appendChild(caret);
-		wrap.appendChild(btn);
+		sel.insertAdjacentElement('afterend', btn);
 
 		function syncLabel() {
 			const opt = sel.options[sel.selectedIndex];
