@@ -33,6 +33,17 @@ Expanded search criteria, syntax-highlighted SQL query bar, and horizontally scr
 
 ![Table preview with search filter and results](./docs/screenshots/table-preview.png)
 
+## Install with an AI agent
+
+Paste this prompt into your AI coding agent (Claude Code, Cursor, Codex, or Antigravity) to integrate the theme and searchable dropdown plugin into your existing Adminer setup:
+
+```text
+Inspect my Adminer deployment (Docker Compose, Kubernetes, or standalone PHP) and integrate https://github.com/plmtmbnn/adminer-modern-theme:
+1. Download `adminer.css` and `plugins-enabled/searchable-select.php` from the `master` branch (`https://raw.githubusercontent.com/plmtmbnn/adminer-modern-theme/master/adminer.css` and `https://raw.githubusercontent.com/plmtmbnn/adminer-modern-theme/master/plugins-enabled/searchable-select.php`).
+2. Mount or place `adminer.css` at `/var/www/html/adminer.css` (or next to `adminer.php`) and `searchable-select.php` at `/var/www/html/plugins-enabled/searchable-select.php` (or require it in `adminer_object()`).
+3. Restart/apply the Adminer service and verify `adminer.css` returns HTTP 200 and `AdminerSearchableSelect` loads without breaking existing mounts or CSP rules.
+```
+
 ## Usage
 
 ### Docker / Docker Compose
