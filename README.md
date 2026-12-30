@@ -7,6 +7,26 @@ Modern CSS theme and searchable dropdown plugin for **Adminer 6** (tested on Adm
 - `adminer.css`: Automatic Light/Dark mode via `prefers-color-scheme`, responsive 3-state layout (desktop sidebar, tablet/mobile `#menuopen` drawer), flex-column sidebar without overlapping `#tables` or `#lang`, wrapped `#breadcrumb`, sticky table headers, `tabular-nums` alignment, and full-width `Limit` / `Text length` inputs.
 - `plugins-enabled/searchable-select.php`: Converts single-select `<select>` dropdowns (database, schema, language, column types, operators) into keyboard-navigable searchable comboboxes (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`) using Adminer's CSP `nonce`.
 
+## Screenshots
+
+### 1. Searchable Dropdowns
+
+Every single-select `<select>` includes an inline search filter and keyboard navigation (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`), rendered above scroll containers so options are never clipped.
+
+![Searchable dropdown list](./docs/screenshots/searchable-dropdown.png)
+
+### 2. Readable Table & Sidebar Layout
+
+Flex-column sidebar keeps language, database, schema, and table links aligned without overlap, paired with rounded scroll containers, subtle column dividers, muted `NULL` labels, and `tabular-nums` alignment.
+
+![Enhanced table view](./docs/screenshots/table-view.jpg)
+
+### 3. Clean Filter & Action Controls
+
+`Select`, `Search`, `Sort`, `Limit`, `Text length`, and `Action` fieldsets stay aligned on one baseline with full-width numeric inputs (`50`, `100` never truncated).
+
+![Filter and action controls](./docs/screenshots/filter-bar.png)
+
 ## Usage
 
 ### Docker / Docker Compose
