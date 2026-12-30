@@ -141,10 +141,20 @@ class AdminerSearchableSelect extends Adminer\Plugin {
 		}
 	}
 
+	const enhanced = new WeakSet();
+
 	function enhanceSelect(sel) {
-		if (!sel || sel.dataset.fsEnhanced || sel.multiple || sel.size > 1) return;
+		if (!sel || enhanced.has(sel) || sel.multiple || sel.size > 1) return;
 		if (sel.classList.contains('hidden') || sel.hidden) return;
-		sel.dataset.fsEnhanced = '1';
+		enhanced.add(sel);
+
+		// Unwrap stale cloned .fs-sel-wrap created by Adminer cloneNode(true) (e.g. Search / Alter table)
+		if (sel.parentNode && sel.parentNode.classList && sel.parentNode.classList.contains('fs-sel-wrap')) {
+			const oldWrap = sel.parentNode;
+			oldWrap.parentNode.insertBefore(sel, oldWrap);
+			oldWrap.remove();
+			sel.style.display = '';
+		}
 
 		const wrap = document.createElement('span');
 		wrap.className = 'fs-sel-wrap';
